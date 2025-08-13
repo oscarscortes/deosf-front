@@ -1,0 +1,31 @@
+<header>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary justify-content-between">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"><img src="content/images/logo.png" alt="logo" width="139px" height="39px" /></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mt-2">
+          <li class="nav-item dropdown">
+            <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              {{ sucursalSeleccionada?.nombre || '-- Seleccione sucursal -- '}}
+            </a>
+            <ul class="dropdown-menu">
+              @for (sucursal of sucursales; track sucursal.id) {
+                <li><a href="#" class="dropdown-item" (click)="seleccionarSucursal(sucursal)">{{ sucursal.nombre }}</a></li>
+              }
+            </ul>
+          </li>
+        </ul>
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#"><i class="fa fa-user me-2"></i>Mi Perfil</a></li>
+          <li class="nav-item"><a class="nav-link" href="#"><i class="fa fa-star me-2"></i>Wishlist</a></li>
+          <li class="nav-item"><a class="nav-link" href="#"><i class="fa fa-crosshairs me-2"></i>Checkout</a></li>
+          <li class="nav-item"><a class="nav-link" href="#"><i class="fa fa-shopping-cart me-2"></i>Carrito</a></li>
+          <li class="nav-item"><a class="nav-link" href="#"><i class="fa fa-lock me-2"></i>Ingresar</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
