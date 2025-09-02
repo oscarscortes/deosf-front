@@ -1,0 +1,73 @@
+@if (producto && producto.producto) {
+  <section class="container product-details">
+    <div class="row">
+      <div class="col-12 col-md-5">
+        <div class="card p-0">
+          <div class="view-product">
+            <img src="{{ producto.producto.url }}" class="card-img-top img-fluid w-100" style="height:284px;object-fit:cover;" alt="">
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-7">
+        <div class="card p-0">
+          <div class="card-body product-information">
+            <h2>{{ producto.producto.nombre }}</h2>
+            <p>{{ 'Web ID: ' + producto.producto.codigo }}</p>
+            <span>
+                <span>{{ '$' + producto.precioVenta }}</span>
+                <label for="cantpro">Cantidad</label>
+                <input type="number" value="1" id="cantpro" name="cantidad" min="1" [max]="producto.stock"/>
+                <button type="submit" class="btn btn-default cart">
+                  <i class="fa fa-shopping-cart"></i>
+                  Agregar al carrito
+                </button>
+              </span>
+            <p><b>Tamaño: {{ producto.producto.talla }}</b></p>
+            <p><b>Color: {{ producto.producto.color }}</b></p>
+            <p><b>Modelo: {{ producto.producto.modelo }}</b></p>
+            <p><b>Marca: {{ producto.producto.proveedor!.nombre }}</b></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="container">
+    <div class="row recommended_items">
+      <h2 class="title text-center">Artículos Recomendados</h2>
+      <div id="recommended-item-carousel" class="carousel slide">
+        <div class="carousel-inner">
+          @for (group of recomendedItems | chunk:3; track group; let i = $index) {
+            <div class="carousel-item @if (i === 0) { active }">
+                <div class="row">
+                  @for (inventario of group; track inventario.id) {
+                    @if (inventario.producto) {
+                      <div class="col mb-3">
+                        <app-product-card [entity]="inventario"></app-product-card>
+                      </div>
+                    }
+                  }
+                </div>
+              </div>
+          }
+          @if ((recomendedItems | chunk:3).length === 0) {
+            <div class="carousel-item active">
+              <div class="col-12 text-center py-4">
+                <div class="alert alert-light border">
+                  <i class="fa fa-search fa-3x mb-3 text-muted"></i>
+                  <h4 class="text-muted">No se encontraron productos</h4>
+                  <p class="mb-0 text-muted">No hay productos recomendados disponibles en este momento.</p>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+        <button class="left recommended-item-control carousel-control-prev" type="button" data-bs-target="#recommended-item-carousel" data-bs-slide="prev">
+          <i class="fa fa-angle-left"></i>
+        </button>
+        <button class="right recommended-item-control carousel-control-next" type="button" data-bs-target="#recommended-item-carousel" data-bs-slide="next">
+          <i class="fa fa-angle-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+}

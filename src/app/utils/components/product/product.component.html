@@ -1,0 +1,27 @@
+@if (_entity && _entity.producto) {
+  <div class="card">
+    <div class="card-body text-center p-0">
+      <img src="{{ _entity.producto.url }}" class="card-img-top img-fluid w-100" alt="{{ _entity.producto.nombre }}"
+           style="height:200px;object-fit:cover;"/>
+      <a class="card-title"
+         [routerLink]="['/product-details/' + _entity.producto.codigo]"> {{ _entity.producto.nombre }}</a>
+      <h4 class="card-text">{{ '$' + _entity.precioVenta }}</h4>
+    </div>
+    <div class="card-footer bg-light py-2">
+      <ul class="nav justify-content-between align-items-center">
+        <li>
+          <button type="button" class="btn btn-sm add-to-cart"
+                  (click)="agregarProductoFavoritos(_entity)">
+            <i class="fa fa-star"></i> Wishlist
+          </button>
+        </li>
+        <li>
+          <button type="button" class="btn btn-sm add-to-cart"
+                  (click)="agregarProductoCarrito(_entity)" [disabled]="_entity.stock! <= 0">
+            <i class="fa fa-shopping-cart"></i> Carrito
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+}

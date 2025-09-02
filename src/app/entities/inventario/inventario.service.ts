@@ -27,5 +27,13 @@ export class InventarioService extends BaseService<InventarioModel> {
     return this.http.get<InventarioModel[]>(`${this.resourceUrl}/top-sell-sucursal/${sucursalId}`);
   }
 
+  findByProductoIdAndSucursalId(productoId: number, sucursalId: number): Observable<InventarioModel> {
+    return this.http.get<InventarioModel>(`${this.resourceUrl}/producto-sucursal/${productoId}/${sucursalId}`);
+  }
+
+  findRecomendedItems(color: string, modelo: string, sucursalId: number): Observable<InventarioModel[]> {
+    return this.http.get<InventarioModel[]>(`${this.resourceUrl}/recomended-items/${color}/${modelo}/${sucursalId}`);
+  }
+
 
 }

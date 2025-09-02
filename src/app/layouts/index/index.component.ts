@@ -4,14 +4,18 @@ import {InventarioService} from '../../entities/inventario/inventario.service';
 import {InventarioModel} from '../../entities/inventario/inventario.model';
 import {ProveedorService} from '../../entities/proveedor/proveedor.service';
 import {ProveedorModel} from '../../entities/proveedor/proveedor.model';
-import {NgClass, NgOptimizedImage} from '@angular/common';
+import {NgClass} from '@angular/common';
 import {SucursalModel} from '../../entities/sucursal/sucursal.model';
+import {RouterLink} from '@angular/router';
+import {ProductComponent} from '../../utils/components/product/product.component';
 
 @Component({
   selector: 'jhi-index',
   templateUrl: './index.component.html',
   imports: [
     NgClass,
+    RouterLink,
+    ProductComponent,
   ],
   styleUrls: ['index.component.scss']
 })
@@ -23,6 +27,9 @@ export class IndexComponent implements OnInit {
   productosProveedor: InventarioModel[] = [];
   sucursalSeleccionada?: SucursalModel;
 
+  loading = false;
+  placeholders = Array.from({length: 6}, (_, i) => i + 1);
+
   constructor(
     private sucursalService: SucursalService,
     private inventarioService: InventarioService,
@@ -30,12 +37,14 @@ export class IndexComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.loading = true;
     this.sucursalService.sucursalSeleccionada$.subscribe(seleccion => {
       if (seleccion && seleccion.id) {
         this.sucursalSeleccionada = seleccion;
         this.inventarioService.findTopSellBySucursalId(seleccion.id).subscribe(inventario => {
           this.productos = inventario;
-        });
+          this.loading = false;
+        }, () => this.loading = false);
         this.filtrarProductosPorProveedor();
       }
     });
