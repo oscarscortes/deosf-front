@@ -1,13 +1,15 @@
 import {Component, HostListener, OnInit} from '@angular/core';
 import {SucursalService} from '../../entities/sucursal/sucursal.service';
 import {SucursalModel} from '../../entities/sucursal/sucursal.model';
-import {RouterLink} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
+import {FormsModule} from '@angular/forms';
 
 @Component({
   selector: 'jhi-header',
   templateUrl: 'header.component.html',
   imports: [
-    RouterLink
+    RouterLink,
+    FormsModule
   ],
   styleUrl: 'header.scss'
 })
@@ -16,11 +18,14 @@ export class HeaderComponent implements OnInit {
   sucursales: SucursalModel[] = [];
   sucursalSeleccionada: SucursalModel | null = null;
 
+  search?: string;
+
   isHeaderHidden = false;
   lastScrollTop = 0;
 
   constructor(
-    private sucursalService: SucursalService
+    private sucursalService: SucursalService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -50,6 +55,10 @@ export class HeaderComponent implements OnInit {
       this.isHeaderHidden = true;
     }
     this.lastScrollTop = scrollTop;
+  }
+
+  onSearch(): void {
+    if (this.search) this.router.navigate(['search'], { queryParams: { q: this.search } });
   }
 
 }

@@ -1,0 +1,29 @@
+<div class="container">
+  @if (searchTerm) {
+    <div class="row">
+      @if (products.length > 0) {
+        @for (inventario of products; track inventario.id) {
+          <div class="col-12 col-md-4 col-xl-3 mb-3">
+            <app-product-card [entity]="inventario"></app-product-card>
+          </div>
+        }
+      } @else {
+        <div class="col-12 text-center py-4">
+          <div class="alert alert-light border">
+            <i class="fa fa-search fa-3x mb-3 text-muted"></i>
+            <h4 class="text-muted">No se encontraron productos</h4>
+            <p class="mb-0 text-muted">No hay productos relacionados con el término de búsqueda <strong>{{ searchTerm }}</strong></p>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="col-12 text-center py-4">
+      <div class="alert alert-light border">
+        <i class="fa fa-search fa-3x mb-3 text-muted"></i>
+        <h4 class="text-muted">No se encontraron productos</h4>
+        <p class="mb-0 text-muted">No se puede realizar la búsqueda.</p>
+      </div>
+    </div>
+  }
+</div>

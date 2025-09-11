@@ -17,5 +17,9 @@ export const routes: Routes = [
   {
     path: 'product-details',
     loadChildren: () => import('./entities/producto/product-details/product-details.routes').then(m => m.productDetailsRoutes),
+  },
+  {
+    path: 'search',
+    loadChildren: () => import('./entities/search/search.routes').then(m => m.searchRoutes),
   }
 ];

@@ -6,7 +6,6 @@ import {ProveedorService} from '../../entities/proveedor/proveedor.service';
 import {ProveedorModel} from '../../entities/proveedor/proveedor.model';
 import {NgClass} from '@angular/common';
 import {SucursalModel} from '../../entities/sucursal/sucursal.model';
-import {RouterLink} from '@angular/router';
 import {ProductComponent} from '../../utils/components/product/product.component';
 
 @Component({
@@ -14,7 +13,6 @@ import {ProductComponent} from '../../utils/components/product/product.component
   templateUrl: './index.component.html',
   imports: [
     NgClass,
-    RouterLink,
     ProductComponent,
   ],
   styleUrls: ['index.component.scss']
